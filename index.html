@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#e0651f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Chai Wala"><meta name="format-detection" content="telephone=no"><meta name="description" content="Chai Wala Simulator - run your own chai stall!"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%23e0651f%27/%3E%3Ctext%20x%3D%2750%27%20y%3D%2770%27%20font-size%3D%2758%27%20text-anchor%3D%27middle%27%3E%E2%98%95%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%23e0651f%27/%3E%3Ctext%20x%3D%2750%27%20y%3D%2770%27%20font-size%3D%2758%27%20text-anchor%3D%27middle%27%3E%E2%98%95%3C/text%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22Chai%20Wala%20Simulator%22%2C%20%22short_name%22%3A%20%22Chai%20Wala%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22fullscreen%22%2C%20%22orientation%22%3A%20%22portrait%22%2C%20%22background_color%22%3A%20%22%23f6e7cf%22%2C%20%22theme_color%22%3A%20%22%23e0651f%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A//www.w3.org/2000/svg%2527%2520viewBox%253D%25270%25200%2520100%2520100%2527%253E%253Crect%2520width%253D%2527100%2527%2520height%253D%2527100%2527%2520rx%253D%252722%2527%2520fill%253D%2527%2523e0651f%2527/%253E%253Ctext%2520x%253D%252750%2527%2520y%253D%252770%2527%2520font-size%253D%252758%2527%2520text-anchor%253D%2527middle%2527%253E%25E2%2598%2595%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
+<meta name="theme-color" content="#e0651f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Chai Wala"><meta name="format-detection" content="telephone=no"><meta name="description" content="Chai Wala Simulator - run your own chai stall!"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
 <title>Chai Wala Simulator</title>
 <style>
 :root{--bg:#f6e7cf;--ink:#3a2412;--card:#fff8ea;--acc:#e0651f;--ok:#2e9b62;--dis:#c9b9a2;--teal:#1f9aa0}
@@ -1094,11 +1094,28 @@ function mountAd(kind){const h=$('adx');if(!h)return;
  if(!ADS_ON){if(kind=='banner')h.innerHTML='<div class="ad"><b>📺</b></div>';return}
  const f=document.createElement('iframe');f.setAttribute('scrolling','no');f.style.cssText='border:0;width:300px;max-width:100%;height:'+ADF[kind].h+'px;display:block;margin:0 auto;background:transparent';f.src=ADF[kind].src;
  h.innerHTML='<div class="adl">'+tr('g_ad')+'</div>';h.appendChild(f)}
+// ---- INSTALL BUTTON: game ko home screen par app ki tarah install karne ke liye, hamesha dikhta hai (install ho jaye to hat jata hai)
+D('i_btn','Install|इंस्टॉल|Install|安装|ইনস্টল');
+D('i_title','Install the game|गेम इंस्टॉल करो|Game install karo|安装游戏|গেম ইনস্টল করুন');
+D('i_ios','Tap the Share button, then "Add to Home Screen".|Share बटन दबाओ, फिर "Add to Home Screen" चुनो.|Share button dabao, phir "Add to Home Screen" chuno.|点击分享按钮，然后选择“添加到主屏幕”。|Share বোতাম চাপুন, তারপর "Add to Home Screen" বেছে নিন।');
+D('i_and','Open the browser menu (⋮) and tap "Install app" or "Add to Home screen".|ब्राउज़र मेन्यू (⋮) खोलो और "Install app" या "Add to Home screen" दबाओ.|Browser menu (⋮) kholo aur "Install app" ya "Add to Home screen" dabao.|打开浏览器菜单（⋮），点击“安装应用”或“添加到主屏幕”。|ব্রাউজার মেনু (⋮) খুলে "Install app" বা "Add to Home screen" চাপুন।');
+let DIP=null;const isApp=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true||!!window.Capacitor;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e});
+if(/^https?:/.test(location.protocol)&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if(!isApp()){const st=document.createElement('style');st.textContent='#inst{position:fixed;right:8px;top:calc(84px + min(118px,31vw) + 10px + 42px + 8px + env(safe-area-inset-top,0px));height:34px;padding:0 12px;border-radius:17px;background:linear-gradient(#ffd23f,#ff9d1f);border:2px solid #fff;color:#3a2412;font-weight:900;font-size:12px;display:flex;align-items:center;gap:4px;z-index:5;box-shadow:0 2px 6px #0005;cursor:pointer}';document.head.appendChild(st);
+ const ib=document.createElement('div');ib.id='inst';ib.textContent='📲 '+tr('i_btn');document.body.appendChild(ib);
+ ['pointerdown','pointerup'].forEach(e=>ib.addEventListener(e,ev=>ev.stopPropagation()));
+ ib.addEventListener('click',async()=>{if(GF.busy||paused)return;SND.x('tap');
+  if(DIP){DIP.prompt();try{await DIP.userChoice}catch(e){}DIP=null;return}
+  GF.busy=true;paused=true;gm.style.display='flex';const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  gm.innerHTML='<div class="bx"><div class="h">📲 '+tr('i_title')+'</div><div class="t">'+tr(ios?'i_ios':'i_and')+'</div><button class="go" id="iok">'+tr('g_ok')+'</button></div>';$('iok').onclick=endModal});
+ addEventListener('appinstalled',()=>ib.remove())}
 // ---- BOTTOM BANNER 320x50: screen ke sabse neeche patli patti. Game ke buttons (joystick, panel etc.) --ab se upar khisak jate hain, ad ke upar nahi chadhte.
 if(ADS_ON){const st=document.createElement('style');st.textContent='#abn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 2px);width:320px;max-width:100%;height:50px;z-index:2;overflow:hidden;border-radius:6px}#abn iframe{border:0;width:320px;height:50px;display:block}';document.head.appendChild(st);
  const ab=document.createElement('div');ab.id='abn';ab.innerHTML='<iframe src="ad-bottom.html" scrolling="no"></iframe>';document.body.appendChild(ab);document.documentElement.style.setProperty('--ab','54px')}
 // ---- INTERVAL AD: kaafi der khelne ke baad (IA.gap second) ek 300x250 ad popup, turant ✕ se band (koi timer nahi). Doosra popup khula ho to wo band hone tak ruk jata hai.
-const IA={t:0,gap:420};
+const IA_TEST=/adtest/.test(location.search),nextGap=()=>IA_TEST?20:(Math.random()<.5?60+Math.random()*60:180+Math.random()*60); // kabhi 1-2 minute, kabhi 3-4 minute baad. Test: link ke aakhir mein ?adtest lagao to 20 second
+const IA={t:0,gap:nextGap()};
 function showIntervalAd(){GF.busy=true;paused=true;gm.style.display='flex';gm.innerHTML='<div class="bx" style="position:relative"><button class="xc" id="iax">✕</button><div id="adx"></div></div>';mountAd('banner');$('iax').onclick=()=>{SND.x('tap');endModal()}}
 // ---- ad flow (hook ya demo) ----
 function adFlow(done,fail){
@@ -1165,7 +1182,7 @@ function giftTick(dt){
  if(BST.help>0){GF.hT-=dt;if(GF.hT<=0){GF.hT=1.4;ST.forEach(q=>{if(q.on()){const c=q.q[0];if(c&&c.state=='wait'&&c!==cur)finish(c,true,.8)}})}}
  const ch=(BST.scoot>0?'<span>🛵 '+Math.ceil(BST.scoot)+'s</span>':'')+(BST.help>0?'<span>👨‍🍳 '+Math.ceil(BST.help)+'s</span>':'')+(BST.rush>0?'<span>🚀 '+Math.ceil(BST.rush)+'s</span>':'');if(ch!==GF.ch){GF.ch=ch;bstEl.innerHTML=ch}
  if(paused||GF.busy)return;
- if(tut<0&&ADS_ON){IA.t+=dt;if(IA.t>=IA.gap){IA.t=0;showIntervalAd();return}}
+ if(tut<0&&ADS_ON){IA.t+=dt;if(IA.t>=IA.gap){IA.t=0;IA.gap=nextGap();showIntervalAd();return}}
  const ready=tut<0&&!cur&&MS.served>=3;
  GC.forEach(o=>{
   if(!o.on){if(!ready)return;o.cd-=dt;if(o.cd<=0)spawnGC(o);return}
